@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === BASE STYLES === */
+@layer base {
+  :root {
+    /* CSS Variables for dynamic theming */
+    --color-primary: 14 165 233;
+    --color-secondary: 168 85 247;
+    --color-accent: 236 72 153;
+    
+    /* Glass effect variables */
+    --glass-blur: 16px;
+    --glass-saturation: 180%;
+    
+    /* Animation durations */
+    --transition-fast: 150ms;
+    --transition-base: 300ms;
+    --transition-slow: 500ms;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Убираем стандартный скролл для Lenis */
+  html.lenis {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  /* Selection styling */
+  ::selection {
+    background-color: rgb(var(--color-primary) / 0.3);
+    color: inherit;
+  }
+}
+
+/* === COMPONENT STYLES === */
+@layer components {
+  /* Glassmorphism Card */
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  }
+
+  .dark .glass-card {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      135deg,
+      rgb(var(--color-primary)) 0%,
+      rgb(var(--color-secondary)) 50%,
+      rgb(var(--color-accent)) 100%
+    );
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* Neon Glow Button */
+  .btn-neon {
+    @apply relative px-6 py-3 font-semibold rounded-xl transition-all duration-300;
+    @apply bg-gradient-to-r from-primary-500 to-secondary-500;
+    @apply text-white shadow-lg;
+  }
+
+  .btn-neon:hover {
+    @apply shadow-neon-primary scale-105;
+  }
+
+  .btn-neon::before {
+    content: '';
+    @apply absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300;
+    background: linear-gradient(
+      135deg,
+      rgb(var(--color-primary) / 0.5) 0%,
+      rgb(var(--color-secondary) / 0.5) 100%
+    );
+    filter: blur(20px);
+    z-index: -1;
+  }
+
+  .btn-neon:hover::before {
+    @apply opacity-100;
+  }
+
+  /* Secondary Button */
+  .btn-secondary {
+    @apply px-6 py-3 font-semibold rounded-xl transition-all duration-300;
+    @apply border-2 border-primary-500 text-primary-500;
+    @apply hover:bg-primary-500 hover:text-white;
+  }
+
+  /* Mentor Card (Solvery inspired) */
+  .mentor-card {
+    @apply glass-card p-6 transition-all duration-300;
+    @apply hover:shadow-card-hover hover:-translate-y-1;
+  }
+
+  /* Category Badge */
+  .category-badge {
+    @apply inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium;
+    @apply bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300;
+    @apply transition-all duration-200 hover:scale-105;
+  }
+
+  /* Section Container */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Section Title (Skillbox style) */
+  .section-title {
+    @apply text-display-md font-display font-bold tracking-tight;
+    @apply text-surface-900 dark:text-white;
+  }
+
+  /* Mesh Gradient Background */
+  .mesh-gradient {
+    background: 
+      radial-gradient(at 40% 20%, rgba(14, 165, 233, 0.3) 0px, transparent 50%),
+      radial-gradient(at 80% 0%, rgba(168, 85, 247, 0.3) 0px, transparent 50%),
+      radial-gradient(at 0% 50%, rgba(236, 72, 153, 0.2) 0px, transparent 50%),
+      radial-gradient(at 80% 50%, rgba(16, 185, 129, 0.2) 0px, transparent 50%),
+      radial-gradient(at 0% 100%, rgba(14, 165, 233, 0.2) 0px, transparent 50%);
+  }
+
+  /* Animated Background Orbs */
+  .bg-orb {
+    @apply absolute rounded-full blur-3xl opacity-30 animate-float;
+  }
+
+  .bg-orb-primary {
+    @apply bg-primary-500;
+  }
+
+  .bg-orb-secondary {
+    @apply bg-secondary-500;
+  }
+
+  .bg-orb-accent {
+    @apply bg-accent-500;
+  }
+}
+
+/* === UTILITY STYLES === */
+@layer utilities {
+  /* Hide scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Text balance for headings */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Smooth transitions */
+  .transition-smooth {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  /* Focus visible ring */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2;
+  }
+}
